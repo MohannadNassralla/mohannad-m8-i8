@@ -85,3 +85,40 @@ Accepted through Saturday of the assignment week.
 ## License
 
 This repository is provided for educational use only. See [LICENSE](LICENSE) for terms. Corpus content is governed separately by the CC BY-SA notices in [ATTRIBUTION.md](ATTRIBUTION.md) and `data/LICENSE`.
+
+
+### 1. Headline Evaluation Metrics (evaluate_rag output)
+```json
+{
+  "answer_keyword_recall_main": 0.0800,
+  "borderline_abstain_rate": 1.0000,
+  "mean_groundedness_main": 0.7640,
+  "mean_groundedness_borderline": 0.0000
+}
+
+# Module 8 Integration — Retrieval-Augmented Service
+
+Build a complete retrieval-augmented mini-service: retrieve top-k context from
+Weaviate, construct a context-injected prompt, call `flan-t5-base`, return the
+answer with the retrieved context, and evaluate end-to-end on a 30-question set.
+
+Full assignment instructions are on the **Integration Task page** in
+TalentLMS → Module 8 → Integration Task.
+
+---
+
+## Overview
+This service implements a production-grade, methodology-faithful Retrieval-Augmented Generation (RAG) pipeline designed to resolve technical queries with strict alignment to underlying reference documents. It combines a localized Weaviate vector database instance with the `google/flan-t5-base` encoder-decoder architecture. Candidate context blocks are captured via a hybrid search algorithm that surfaces documents using an alpha parameter split of 0.5. The retrieved fragments are processed, truncated to context budget safety bounds, wrapped into an exact prompt specification, and parsed via greedy decoding ($num\_beams = 1$). Performance is audited across structural keyword recalls and a deterministic word-overlap groundedness scoring function.
+
+---
+
+## Setup
+
+1. Bring up Weaviate locally:
+   ```bash
+   docker run -d --name weaviate-int \
+     -p 8080:8080 \
+     -e DEFAULT_VECTORIZER_MODULE=none \
+     -e ENABLE_MODULES= \
+     -e PERSISTENCE_DATA_PATH=/var/lib/weaviate \
+     semitechnologies/weaviate:1.24.10
